@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Símbolo vermelho angular">
+  <g fill="none" stroke="#e50914" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M60 18v92"/>
+    <path d="M48 22 28 45 60 77"/>
+    <path d="M72 22 92 45 60 77"/>
+    <path d="M60 59 28 88 60 116 92 88 60 59"/>
+  </g>
+  <path d="M60 5 67 28h-14L60 5Z" fill="#e50914"/>
+  <path d="M53 27 43 14 56 38h8l13-24-10 13Z" fill="#e50914"/>
+</svg>

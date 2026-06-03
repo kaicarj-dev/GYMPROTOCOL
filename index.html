@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="GYM PROTOCOL: checklist pessoal de rotina para refeições, água, suplementação e acompanhamento." />
+    <meta name="theme-color" content="#070708" />
+    <title>GYM PROTOCOL</title>
+    <link rel="icon" type="image/svg+xml" href="assets/checklist-mark.svg?v=red-symbol-2" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#appContent">Ir para o conteúdo</a>
+    <header class="app-header">
+      <div class="brand">
+        <img src="assets/checklist-mark.svg?v=red-symbol-2" alt="Símbolo vermelho angular" class="brand-mark" />
+        <div>
+          <span class="brand-kicker">Rotina pessoal</span>
+          <h1>GYM PROTOCOL</h1>
+          <p id="todayLabel"></p>
+        </div>
+      </div>
+
+      <div class="day-progress" aria-live="polite">
+        <span class="progress-label">Progresso do dia</span>
+        <strong id="progressPercent">0%</strong>
+        <span id="progressText">0 de 0 concluído</span>
+        <progress id="dayProgress" value="0" max="100"></progress>
+        <button class="reset-button" type="button" id="resetDailyChecklist">Resetar checklist diário</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Abas do checklist">
+      <button class="tab-button is-active" id="tab-meals" role="tab" type="button" data-tab="meals" aria-controls="panel-meals" aria-selected="true">Refeições</button>
+      <button class="tab-button" id="tab-supplements" role="tab" type="button" data-tab="supplements" aria-controls="panel-supplements" aria-selected="false">Suplementos</button>
+      <button class="tab-button" id="tab-water" role="tab" type="button" data-tab="water" aria-controls="panel-water" aria-selected="false">Água</button>
+      <button class="tab-button" id="tab-tracking" role="tab" type="button" data-tab="tracking" aria-controls="panel-tracking" aria-selected="false">Acompanhamento</button>
+    </nav>
+
+    <main class="app-shell" id="appContent">
+      <section class="motivation-panel" aria-label="Motivação diária">
+        <div>
+          <span class="kicker">Protocolo de hoje</span>
+          <strong>Faça o básico bem feito. O resto vem com repetição.</strong>
+          <p>Um bloco por vez. Sem pressa, sem falhar.</p>
+        </div>
+        <div class="motivation-stats" aria-label="Resumo do dia">
+          <div>
+            <span id="doneCount">0</span>
+            <small>feitos hoje</small>
+          </div>
+          <div>
+            <span id="routineCount">0</span>
+            <small>na rotina</small>
+          </div>
+          <div>
+            <span id="completionLabel">0%</span>
+            <small>execução</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-meals" role="tabpanel" aria-labelledby="tab-meals" data-panel="meals">
+        <div class="panel-title">
+          <div>
+            <h2>Refeições</h2>
+            <p>Checklist por horário</p>
+          </div>
+          <button class="primary-button" type="button" data-add-button="meals">+ Item</button>
+        </div>
+
+        <form class="editor" data-editor="meals" hidden>
+          <input type="hidden" name="id" />
+          <h3 data-editor-title>Adicionar item</h3>
+          <div class="form-grid">
+            <label>
+              Horário
+              <input name="time" type="text" placeholder="07:30" />
+            </label>
+            <label>
+              Título
+              <input name="title" type="text" placeholder="Café da manhã" required />
+            </label>
+          </div>
+          <label>
+            Detalhes
+            <textarea name="details" rows="5" placeholder="Um detalhe por linha"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Salvar</button>
+            <button class="secondary-button" type="button" data-cancel-editor>Cancelar</button>
+          </div>
+        </form>
+
+        <div class="item-list" data-list-container="meals"></div>
+      </section>
+
+      <section class="tab-panel" id="panel-supplements" role="tabpanel" aria-labelledby="tab-supplements" data-panel="supplements" hidden>
+        <div class="panel-title">
+          <div>
+            <h2>Suplementos</h2>
+            <p>Checklist por suplemento</p>
+          </div>
+          <button class="primary-button" type="button" data-add-button="supplements">+ Item</button>
+        </div>
+
+        <form class="editor" data-editor="supplements" hidden>
+          <input type="hidden" name="id" />
+          <h3 data-editor-title>Adicionar item</h3>
+          <div class="form-grid">
+            <label>
+              Horário
+              <input name="time" type="text" placeholder="19:30" />
+            </label>
+            <label>
+              Suplemento
+              <input name="title" type="text" placeholder="Creatina" required />
+            </label>
+          </div>
+          <label>
+            Detalhes
+            <textarea name="details" rows="5" placeholder="Um detalhe por linha"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Salvar</button>
+            <button class="secondary-button" type="button" data-cancel-editor>Cancelar</button>
+          </div>
+        </form>
+
+        <div class="item-list" data-list-container="supplements"></div>
+      </section>
+
+      <section class="tab-panel" id="panel-water" role="tabpanel" aria-labelledby="tab-water" data-panel="water" hidden>
+        <div class="panel-title">
+          <div>
+            <h2>Água</h2>
+            <p>Checklist por meta e horário</p>
+          </div>
+          <button class="primary-button" type="button" data-add-button="water">+ Item</button>
+        </div>
+
+        <form class="editor" data-editor="water" hidden>
+          <input type="hidden" name="id" />
+          <h3 data-editor-title>Adicionar item</h3>
+          <div class="form-grid">
+            <label>
+              Horário ou meta
+              <input name="time" type="text" placeholder="07:00" />
+            </label>
+            <label>
+              Título
+              <input name="title" type="text" placeholder="Ao acordar" required />
+            </label>
+          </div>
+          <label>
+            Detalhes
+            <textarea name="details" rows="5" placeholder="Um detalhe por linha"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Salvar</button>
+            <button class="secondary-button" type="button" data-cancel-editor>Cancelar</button>
+          </div>
+        </form>
+
+        <div class="item-list" data-list-container="water"></div>
+      </section>
+
+      <section class="tab-panel" id="panel-tracking" role="tabpanel" aria-labelledby="tab-tracking" data-panel="tracking" hidden>
+        <div class="panel-title">
+          <div>
+            <h2>Acompanhamento</h2>
+            <p>Peso diário e ajustes</p>
+          </div>
+        </div>
+
+        <div class="tracking-layout">
+          <form class="weight-form" id="weightForm">
+            <input type="hidden" name="id" />
+            <div class="form-grid">
+              <label>
+                Data
+                <input name="date" type="date" required />
+              </label>
+              <label>
+                Peso (kg)
+                <input name="weight" type="number" inputmode="decimal" min="1" step="0.1" placeholder="78.5" required />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="primary-button" type="submit" id="weightSubmit">Salvar peso</button>
+              <button class="secondary-button" type="button" id="cancelWeightEdit" hidden>Cancelar</button>
+            </div>
+          </form>
+
+          <section class="rules-panel">
+            <h3>Regras de ajuste</h3>
+            <ul>
+              <li>Se subir menos de 300g por semana: adicionar +100g de arroz no almoço ou janta, ou +50g de hipercalórico no pós-treino.</li>
+              <li>Se subir entre 300g e 500g por semana: manter tudo igual.</li>
+              <li>Se subir mais de 700g por semana por 2 semanas seguidas: reduzir -100g de arroz da janta ou -50g de hipercalórico.</li>
+            </ul>
+            <div class="insight" id="weightInsight"></div>
+          </section>
+        </div>
+
+        <div class="weight-history">
+          <h3>Histórico de pesos</h3>
+          <div class="weight-list" id="weightList"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/app.js"></script>
+  </body>
+</html>
